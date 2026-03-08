@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Light mode — clinical clarity with a teal accent */
+    --background: 0.975 0.006 220;
+    --foreground: 0.18 0.02 240;
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.02 240;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.02 240;
+    --primary: 0.58 0.14 200;
+    --primary-foreground: 0.99 0 0;
+    --secondary: 0.93 0.025 200;
+    --secondary-foreground: 0.3 0.04 220;
+    --muted: 0.945 0.012 210;
+    --muted-foreground: 0.52 0.03 225;
+    --accent: 0.88 0.06 175;
+    --accent-foreground: 0.2 0.05 200;
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.99 0 0;
+    --border: 0.875 0.018 215;
+    --input: 0.875 0.018 215;
+    --ring: 0.58 0.14 200;
+
+    /* Status colors */
+    --stress-low: 0.6 0.15 155;
+    --stress-moderate: 0.72 0.17 80;
+    --stress-high: 0.65 0.18 50;
+    --stress-critical: 0.55 0.22 25;
+
+    /* Charts */
+    --chart-1: 0.58 0.14 200;
+    --chart-2: 0.6 0.15 155;
+    --chart-3: 0.72 0.17 80;
+    --chart-4: 0.65 0.18 50;
+    --chart-5: 0.55 0.22 25;
+
+    /* Sidebar */
+    --sidebar: 0.22 0.025 235;
+    --sidebar-foreground: 0.88 0.02 220;
+    --sidebar-primary: 0.72 0.14 190;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.32 0.03 230;
+    --sidebar-accent-foreground: 0.88 0.02 220;
+    --sidebar-border: 0.32 0.03 230;
+    --sidebar-ring: 0.6 0.12 200;
+  }
+
+  .dark {
+    --background: 0.12 0.018 235;
+    --foreground: 0.92 0.01 220;
+    --card: 0.17 0.022 235;
+    --card-foreground: 0.92 0.01 220;
+    --popover: 0.2 0.022 235;
+    --popover-foreground: 0.92 0.01 220;
+    --primary: 0.68 0.15 190;
+    --primary-foreground: 0.1 0.015 235;
+    --secondary: 0.24 0.025 235;
+    --secondary-foreground: 0.88 0.01 220;
+    --muted: 0.22 0.022 235;
+    --muted-foreground: 0.58 0.03 225;
+    --accent: 0.28 0.04 195;
+    --accent-foreground: 0.88 0.01 220;
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 0.99 0 0;
+    --border: 0.26 0.025 235;
+    --input: 0.26 0.025 235;
+    --ring: 0.68 0.15 190;
+
+    /* Status colors */
+    --stress-low: 0.62 0.16 155;
+    --stress-moderate: 0.75 0.18 80;
+    --stress-high: 0.68 0.19 50;
+    --stress-critical: 0.65 0.23 25;
+
+    /* Charts */
+    --chart-1: 0.68 0.15 190;
+    --chart-2: 0.62 0.16 155;
+    --chart-3: 0.75 0.18 80;
+    --chart-4: 0.68 0.19 50;
+    --chart-5: 0.65 0.23 25;
+
+    /* Sidebar */
+    --sidebar: 0.15 0.02 235;
+    --sidebar-foreground: 0.88 0.01 220;
+    --sidebar-primary: 0.68 0.15 190;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.22 0.025 235;
+    --sidebar-accent-foreground: 0.88 0.01 220;
+    --sidebar-border: 0.22 0.025 235;
+    --sidebar-ring: 0.6 0.12 200;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Sora", ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+/* Breathing animation */
+@keyframes breathe-expand {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.35); opacity: 1; }
+}
+
+@keyframes breathe-ring {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.5); opacity: 0.1; }
+}
+
+@keyframes pulse-gentle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-breathe { animation: breathe-expand 8s ease-in-out infinite; }
+.animate-breathe-ring { animation: breathe-ring 8s ease-in-out infinite; }
+.animate-pulse-gentle { animation: pulse-gentle 2s ease-in-out infinite; }
+.animate-fade-in { animation: fade-in 0.4s ease-out forwards; }
+.animate-slide-in { animation: slide-in-left 0.35s ease-out forwards; }
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: oklch(var(--muted-foreground) / 0.3); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: oklch(var(--muted-foreground) / 0.5); }
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid oklch(var(--ring));
+  outline-offset: 2px;
+}
+
+/* Gauge animation */
+@keyframes gauge-fill {
+  from { stroke-dashoffset: 502; }
+}
+
+/* Sound bar animation for speech recording */
+@keyframes soundBar {
+  0% { transform: scaleY(0.3); }
+  100% { transform: scaleY(1); }
+}
+
+.animation-delay-150 {
+  animation-delay: 150ms;
+}
